@@ -7,6 +7,9 @@ import AppLayout from "./components/layout/AppLayout";
 // Pages
 import Dashboard from "./pages/Dashboard";
 import PetaSebaran from "./pages/PetaSebaran";
+import BlueprintDaerah from "./pages/BlueprintDaerah";
+import Puskesmas from "./pages/Puskesmas";
+import Ipwl from "./pages/Ipwl";
 import Layanan from "./pages/Layanan";
 import Edukasi from "./pages/Edukasi";
 import Lapor from "./pages/Lapor";
@@ -28,6 +31,9 @@ export default function App() {
           <Route path="layanan" element={<Layanan />} />
           <Route path="edukasi" element={<Edukasi />} />
           <Route path="lapor" element={<Lapor />} />
+          <Route path="blueprint" element={<BlueprintDaerah />} />
+          <Route path="puskesmas" element={<Puskesmas />} />
+          <Route path="ipwl" element={<Ipwl />} />
 
           {/* Fallback jika route tidak ditemukan -> Balik ke Dashboard */}
           <Route path="*" element={<Navigate to="/" replace />} />

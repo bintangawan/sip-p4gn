@@ -5,49 +5,75 @@ import {
   drugTypeDistribution,
   educationModules,
   regulations,
-  rehabilitationCenters,
+  // rehabilitationCenters,
 } from "../data/initialData";
 import { mapLocations } from "../data/mockGeoJSON";
 
+// --- IMPORT DATA BARU ---
+import { ipwlData } from "../data/ipwlList";
+import { puskesmasData } from "../data/puskesmasList";
+import { cityBlueprintData } from "../data/cityBlueprints";
+
 export default function useP4GNData() {
   // --- 1. INISIALISASI & SYNC DATA (SEEDING) ---
-  
+
   // Dashboard Statistik
-  // FIX: Menghapus 'setStats' yang tidak digunakan
   const [stats] = useLocalStorage("p4gn_stats", dashboardStats);
-  
+
   // Grafik Tren & Distribusi
-  // FIX: Menghapus 'setTrends' dan 'setDistribution' yang tidak digunakan
   const [trends] = useLocalStorage("p4gn_trends", caseTrendsData);
-  const [distribution] = useLocalStorage("p4gn_distribution", drugTypeDistribution);
+  const [distribution] = useLocalStorage(
+    "p4gn_distribution",
+    drugTypeDistribution
+  );
 
   // Data Peta (GIS) - Menggabungkan Titik Rawan & Lokasi Rehab
   // Kita gabungkan rehabCenters ke mapLocations agar satu sumber data peta
   const initialMapData = [
-    ...mapLocations,
-    ...rehabilitationCenters.map(center => ({
-        id: `rehab-${center.id}`,
-        name: center.name,
-        lat: center.id === 1 ? 3.518 : center.id === 2 ? 3.558 : 3.250, // Mock coords for rehab if missing
-        lng: center.id === 1 ? 98.625 : center.id === 2 ? 98.865 : 98.550,
-        status: "Default", // Biru
-        type: "Fasilitas Rehab",
-        address: center.address,
-        description: `Kapasitas: ${center.capacity} | Telp: ${center.phone}`
-    }))
-  ];
+  ...mapLocations, // Dari mockGeoJSON (Kawasan Rawan)
+  
+  // Mapping IPWL agar formatnya sesuai dengan marker peta
+  ...ipwlData.map(item => ({
+      id: item.id,
+      name: item.name,
+      lat: item.lat,
+      lng: item.lng,
+      status: "Default", // Marker Biru
+      type: "Fasilitas Rehab",
+      address: item.address,
+      description: `Telp: ${item.phone}`
+  })),
+
+  // Mapping Puskesmas
+  ...puskesmasData.map(item => ({
+      id: item.id,
+      name: item.name,
+      lat: item.lat,
+      lng: item.lng,
+      status: "Bersinar", // Marker Hijau (Contoh, atau buat status baru 'Medis')
+      type: "Puskesmas",
+      address: item.address,
+      description: item.services.join(", ")
+  }))
+];
   // setLocations TETAP ADA karena digunakan di fungsi updateLocationStatus
-  const [locations, setLocations] = useLocalStorage("p4gn_locations", initialMapData);
+  const [locations, setLocations] = useLocalStorage(
+    "p4gn_locations",
+    initialMapData
+  );
 
   // Edukasi & Regulasi
-  // FIX: Menghapus 'setModules' dan 'setLaws' yang tidak digunakan
   const [modules] = useLocalStorage("p4gn_modules", educationModules);
   const [laws] = useLocalStorage("p4gn_regulations", regulations);
 
   // Laporan Masyarakat (Mulai dari kosong)
-  // setReports TETAP ADA karena digunakan di fungsi addReport
   const [reports, setReports] = useLocalStorage("p4gn_reports", []);
 
+  // --- STATE DATA BARU (IPWL, PUSKESMAS, BLUEPRINT) ---
+  // Kita hanya ambil valuenya saja (destructuring index 0) karena saat ini hanya read-only
+  const [ipwlList] = useLocalStorage("p4gn_ipwl", ipwlData);
+  const [puskesmasList] = useLocalStorage("p4gn_puskesmas", puskesmasData);
+  const [blueprints] = useLocalStorage("p4gn_blueprints", cityBlueprintData);
 
   // --- 2. ACTIONS / HELPER FUNCTIONS ---
 
@@ -59,23 +85,23 @@ export default function useP4GNData() {
       status: "Diterima", // Default status
       ...newReport,
     };
-    
+
     // Tambahkan ke array laporan (Spread operator agar immutability terjaga)
     setReports((prevReports) => [reportEntry, ...prevReports]);
-    
+
     return reportEntry; // Return data untuk feedback UI
   };
 
   // Fungsi untuk update status kawasan (misal dari Admin Panel)
   const updateLocationStatus = (id, newStatus) => {
-    setLocations((prev) => 
-      prev.map(loc => loc.id === id ? { ...loc, status: newStatus } : loc)
+    setLocations((prev) =>
+      prev.map((loc) => (loc.id === id ? { ...loc, status: newStatus } : loc))
     );
   };
 
   // --- 3. EXPOSE DATA & ACTIONS ---
   return {
-    // Data Getters
+    // Data Existing
     stats,
     trends,
     distribution,
@@ -83,16 +109,25 @@ export default function useP4GNData() {
     modules,
     laws,
     reports,
-    
+
+    // Data Baru Exposed
+    ipwlList,
+    puskesmasList,
+    blueprints,
+
     // Actions
     addReport,
     updateLocationStatus,
-    
+
     // Helper: Hitung total laporan
     totalReports: reports.length,
-    
+
     // Helper: Filter lokasi berdasarkan tipe
-    dangerZones: locations.filter(l => l.status === "Bahaya" || l.status === "Waspada"),
-    rehabFacilities: locations.filter(l => l.type === "Fasilitas Rehab" || l.type === "IPWL"),
+    dangerZones: locations.filter(
+      (l) => l.status === "Bahaya" || l.status === "Waspada"
+    ),
+    rehabFacilities: locations.filter(
+      (l) => l.type === "Fasilitas Rehab" || l.type === "IPWL"
+    ),
   };
 }

@@ -1,7 +1,6 @@
 /**
  * MOCK GEOGRAPHIC DATA
  * Merepresentasikan sebaran Kawasan Rawan Narkoba di Sumatera Utara
- * Berdasarkan narasi Bab II Permasalahan Narkoba Sumut [cite: 196, 197]
  */
 
 export const mapLocations = [
@@ -11,7 +10,7 @@ export const mapLocations = [
     name: "Kec. Medan Maimun",
     lat: 3.578,
     lng: 98.685,
-    status: "Bahaya", // Merah
+    status: "Bahaya",
     type: "Kawasan Rawan",
     address: "Kampung Aur, Medan Maimun",
     description: "Zona merah padat penduduk di bantaran sungai, akses sulit.",
@@ -31,7 +30,7 @@ export const mapLocations = [
     name: "Kec. Medan Tembung",
     lat: 3.605,
     lng: 98.715,
-    status: "Waspada", // Kuning
+    status: "Waspada",
     type: "Kawasan Rawan",
     address: "Letda Sujono",
     description: "Sering menjadi jalur transit kurir antar wilayah.",
@@ -62,7 +61,7 @@ export const mapLocations = [
     name: "Desa Pematang Johar",
     lat: 3.685,
     lng: 98.725,
-    status: "Bersinar", // Hijau (Success Story)
+    status: "Bersinar",
     type: "Desa Bersinar",
     address: "Labuhan Deli",
     description:
@@ -80,7 +79,7 @@ export const mapLocations = [
     description: "Titik rawan di pusat keramaian kota.",
   },
 
-  // --- PESISIR TIMUR / JALUR LAUT (Entry Point) [cite: 180] ---
+  // --- PESISIR TIMUR / JALUR LAUT (Entry Point) ---
   {
     id: 401,
     name: "Pelabuhan Tanjung Balai",
@@ -99,26 +98,6 @@ export const mapLocations = [
     type: "Jalur Tikus",
     description: "Garis pantai panjang rawan pendaratan ilegal.",
   },
-
-  // --- LAYANAN REHABILITASI (Marker Biru) ---
-  {
-    id: 901,
-    name: "RSJ Prof. Dr. M. Ildrem",
-    lat: 3.518,
-    lng: 98.625,
-    status: "Default", // Biru
-    type: "Fasilitas Rehab",
-    address: "Medan Tuntungan",
-    description: "Rumah Sakit Rujukan Utama Provinsi.",
-  },
-  {
-    id: 902,
-    name: "Loka Rehab BNN Deli Serdang",
-    lat: 3.558,
-    lng: 98.865,
-    status: "Default",
-    type: "Fasilitas Rehab",
-    address: "Lubuk Pakam",
-    description: "Fasilitas rehabilitasi rawat inap milik BNN.",
-  },
+  
+  // BAGIAN REHAB DIHAPUS KARENA SUDAH ADA DI IPWL_LIST.JS
 ];

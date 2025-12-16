@@ -16,6 +16,9 @@ const MENU_ITEMS = [
   { label: "Dashboard", path: "/", icon: LayoutDashboard },
   { label: "Peta Sebaran", path: "/peta", icon: Map },
   { label: "Layanan Rehab", path: "/layanan", icon: Hospital },
+  { label: "Puskesmas", path: "/puskesmas", icon: Hospital },
+  { label: "IPWL", path: "/ipwl", icon: Hospital },
+  { label: "Blue Print", path: "/blueprint", icon: Hospital },
   { label: "Edukasi & Data", path: "/edukasi", icon: BookOpen },
   { label: "Lapor & WBS", path: "/lapor", icon: Megaphone },
 ];
